@@ -1,24 +1,16 @@
 import xloil 
-# safe string conversion
-@xloil.converter()
-def ExcelStringType(val):
-    if isinstance(val, bool):
-        return "TRUE" if val else "FALSE"
-    if isinstance(val, float) and val.is_integer():
-        return str(int(val))
-    else:
-        return str(val)
-
+from converters import ExcelStringType
 
 @xloil.func(name="TEXT_BETWEEN",
             help="Extracts the text between two delimiters",
+            group="TEXT MANIPULATION",
             args={"text":"The text to extract from",
                   "left_del":"The left delimiter",
                   "right_del":"The right delimiter",
                   "left_del_inst_num":"The instance number of the first delimiter",
                   "right_del_inst_num":"The instance number of the second delimiter",
                   },
-                  group="MY TEXT FUNCTIONS")
+                  )
 def text_between(text:ExcelStringType,
                  left_del:ExcelStringType,
                  right_del:ExcelStringType,

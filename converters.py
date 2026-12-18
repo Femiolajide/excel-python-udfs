@@ -24,6 +24,14 @@ def ExcelStringType(val):
 def DfWithHeader(rng):
     if isinstance(rng, xloil.ExcelArray):
         data = rng.to_numpy()
+        if data.size == 0:
+            return xloil.CellError.VALUE
+        elif all(pd.isna(v) or v == "" for v in data[0]):
+            return xloil.CellError.VALUE
+        elif data[0].size == 0:
+            return xloil.CellError.VALUE
+        elif data.shape[0] == 1:
+            return pd.DataFrame(columns=data[0])
         return pd.DataFrame(data[1:],columns=data[0])
     else:
         return xloil.CellError.VALUE
@@ -45,4 +53,15 @@ def IntOrArrayOfInt(val):
     except:
         return xloil.CellError.VALUE
 
+
+
+# sefely handling pandas 3 string datatype incompatibility
+
+def safe_df(df:pd.DataFrame):
+    import pandas as pd 
+    df = df.apply(lambda x: x.astype(object)
+                  if isinstance (x, pd.StringDtype)
+                  else x)
+    df.columns = pd.Index(df.columns,dtype=object)
+    return df
 

@@ -1,11 +1,21 @@
 import xloil
-from xloil.pandas import PDFrame
 import pandas as pd
-from converters import IntOrArrayOfInt, DfWithHeader, ExcelStringType
+from xloil.pandas import PDFrame
+from converters import (
+    DfWithHeader, 
+    safe_df, 
+    ExcelStringType,
+    IntOrArrayOfInt
+    )
 
+
+# ----------------
+# unpivot_table
+# ----------------
 
 @xloil.func(name="UNPIVOT_TABLE",
             help="Unpivot a DataFrame from wide to long format",
+            group="TABLE",
            args={"array": "Range to unpivot. The first row must contain the column headers",
                  "id_vars_index": "Position of the column(s) to keep as identifiers, counted from 1 (default: none)",
                  "value_vars_index": "Position of the column(s) to unpivot, counted from 1 (default: all columns not in id_vars_index)",
@@ -35,9 +45,10 @@ def unpivot_table(array: DfWithHeader,
         return [cols_list[x] for x in idx] if isinstance(idx, list) else cols_list[idx]
 
     try:
-        return PDFrame(index=False)(array.melt(to_names(id_vars_index),
+        return PDFrame(index=False)(safe_df(array.melt(to_names(id_vars_index),
                                                to_names(value_vars_index),
-                                               var_name, value_name))
+                                               var_name, value_name)))
     except (ValueError, KeyError):
         return xloil.CellError.VALUE
+
 
