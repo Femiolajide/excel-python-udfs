@@ -1,7 +1,7 @@
 import xloil
 from converters import ExcelStringType
 
-BASE_URL = "https://github.com/etiyeri/excel-python-udfs/blob/main/docs/"
+BASE_URL = "https://github.com/Femiolajide/excel-python-udfs/blob/main/docs/"
 
 # Function name
 DOC_PAGES = ["TEXT_BETWEEN", "UNPIVOT_TABLE", 
