@@ -75,4 +75,4 @@ Cells `A2:A4` contain `TEXT_BETWEEN`, `UNPIVOT_TABLE` and `REORDER_COLUMN`.
 
 ## See also
 
-`HYPERLINK`, `MAP`, `LAMBDA`
+[HYPERLINK](https://support.microsoft.com/en-us/excel/functions/hyperlink-function), [MAP](https://support.microsoft.com/en-us/excel/functions/map-function), [LAMBDA](https://support.microsoft.com/en-us/excel/functions/lambda-function)
