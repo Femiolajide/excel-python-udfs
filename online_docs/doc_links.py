@@ -1,6 +1,13 @@
 import xloil
 from converters import ExcelStringType
 
+BASE_URL = "https://github.com/etiyeri/excel-python-udfs/blob/main/docs/"
+
+# Function name
+DOC_PAGES = ["TEXT_BETWEEN", "UNPIVOT_TABLE", 
+             "REORDER_COLUMN", "GET_HELP_URL"]
+DOC_URLS = {name: f"{BASE_URL}{name}.md" for name in DOC_PAGES}
+
 
 @xloil.func(
     name="GET_HELP_URL",
@@ -18,14 +25,7 @@ from converters import ExcelStringType
     }
 )
 def get_help_url(function_name: ExcelStringType):
-
-    doc_dict = {
-        "TEXT_BETWEEN": "https://github.com/etiyeri/excel-python-udfs/blob/main/docs/TEXT_BETWEEN.md",
-        "UNPIVOT_TABLE": "https://github.com/etiyeri/excel-python-udfs/blob/main/docs/UNPIVOT_TABLE.md",
-        "REORDER_COLUMN": "https://github.com/etiyeri/excel-python-udfs/blob/main/docs/REORDER_COLUMN.md"
-    }
-
-    return doc_dict.get(
-        function_name.strip().upper(),
-        xloil.CellError.NA
-    )
+    # Cathching a range of cell 
+    if isinstance(function_name, xloil.CellError):
+        return xloil.CellError.VALUE
+    return DOC_URLS.get(function_name.strip().upper(), xloil.CellError.NA)
