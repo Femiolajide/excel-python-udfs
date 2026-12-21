@@ -5,7 +5,8 @@ BASE_URL = "https://github.com/Femiolajide/excel-python-udfs/blob/main/docs/"
 
 # Function name
 DOC_PAGES = ["TEXT_BETWEEN", "UNPIVOT_TABLE", 
-             "REORDER_COLUMN", "GET_HELP_URL"]
+             "REORDER_COLUMN", "GET_HELP_URL",
+             "REGEX_REPLACE"]
 DOC_URLS = {name: f"{BASE_URL}{name}.md" for name in DOC_PAGES}
 
 

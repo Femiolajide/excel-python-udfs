@@ -65,3 +65,21 @@ def safe_df(df:pd.DataFrame):
     df.columns = pd.Index(df.columns,dtype=object)
     return df
 
+
+
+@xloil.converter()
+def ExcelBool(val):
+    # TRUE, FALSE, 1 or 0 only
+    if isinstance(val, bool):
+        return val
+    elif isinstance(val, float) and val in (0.0, 1.0):
+        return bool(val)
+    return xloil.CellError.VALUE
+
+
+@xloil.converter()
+def ExcelInt(val):
+    # whole numbers only
+    if isinstance(val, float) and val.is_integer():
+        return int(val)
+    return xloil.CellError.VALUE

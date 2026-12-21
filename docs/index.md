@@ -2,11 +2,12 @@
  
 Every function in this repository, with a link to its page.
  
-## Text Manipulation
+## Text manipulation
  
 | Function | Description |
 | --- | --- |
 | [`TEXT_BETWEEN`](TEXT_BETWEEN.md) | Returns the text between two delimiters, with instance numbers counted from either end |
+| [`REGEX_REPLACE`](REGEX_REPLACE.md) | Replaces text that matches a Python regular expression, with options for case and the number of replacements |
  
 ## Tables
  
